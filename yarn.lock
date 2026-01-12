@@ -2017,6 +2017,14 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@nx-rj/two@workspace:packages/two":
+  version: 0.0.0-use.local
+  resolution: "@nx-rj/two@workspace:packages/two"
+  dependencies:
+    tslib: "npm:^2.3.0"
+  languageName: unknown
+  linkType: soft
+
 "@nx/devkit@npm:21.6.10":
   version: 21.6.10
   resolution: "@nx/devkit@npm:21.6.10"
