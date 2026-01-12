@@ -43,8 +43,35 @@
     }
   ],
   "release": {
+    "projects": ["packages/*"],
+    "projectsRelationship": "independent",
+    "releaseTag": {
+      "pattern": "{projectName}@{version}"
+    },
     "version": {
-      "preVersionCommand": "yarn dlx nx run-many -t build"
+      "preVersionCommand": "yarn dlx nx run-many -t build",
+      "conventionalCommits": true,
+      "git": {
+        "commit": true,
+        "tag": true
+      }
+    },
+    "changelog": {
+      "workspaceChangelog": false,
+      "projectChangelogs": {
+        "file": "{projectRoot}/CHANGELOG.md",
+        "createRelease": false,
+        "renderer": "{workspaceRoot}/tools/scripts/release/changelog-renderer.ts",
+        "renderOptions": {
+          "authors": true,
+          "commitReferences": true,
+          "versionTitleDate": true
+        }
+      },
+      "git": {
+        "commit": false,
+        "tag": false
+      }
     }
   },
   "targetDefaults": {
